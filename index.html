@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>i_made_someting</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Screen 1: title -->
+  <div class="screen centered active" id="title-screen">
+    <h1 class="game-title">i_made_someting</h1>
+    <p class="tagline">Learn to code by typing it.</p>
+    <button class="btn" id="play-button">Play</button>
+  </div>
+
+  <!-- Screen 2: lesson menu (cards are built by JavaScript) -->
+  <div class="screen centered" id="menu-screen">
+    <h2 class="menu-heading">Choose a lesson</h2>
+    <div class="lesson-list" id="lesson-list"></div>
+    <button class="btn secondary" id="back-button">Back</button>
+  </div>
+
+    <!-- Screen 3: the game -->
+  <div class="screen window" id="game-screen">
+    <div class="titlebar" id="titlebar">i_made_someting</div>
+
+    <div class="tabbar" id="tabbar"></div>
+
+    <div class="editor-area">
+      <div class="gutter" id="gutter"></div>
+      <div class="code" id="editor"></div>
+    </div>
+
+    <!-- quick-time event box, drawn on top of the editor -->
+    <div class="qte" id="qte">
+      <div class="qte-label" id="qte-label"></div>
+      <div class="qte-keys" id="qte-keys"></div>
+      <div class="qte-name" id="qte-name"></div>
+      <div class="qte-timer" id="qte-timer">
+        <div class="qte-timer-fill" id="qte-timer-fill"></div>
+      </div>
+    </div>
+
+    <div class="statusbar">
+      <span id="language">Java</span>
+      <span>Esc: back to menu</span>
+      <span id="stats">Accuracy: 100%</span>
+    </div>
+  </div>
+
+  <!-- Screen 4: results -->
+  <div class="screen centered" id="results-screen">
+    <h2 class="menu-heading">Lesson complete!</h2>
+    <div class="terminal">
+      <div class="terminal-bar">Terminal</div>
+      <div class="terminal-body" id="terminal-body"></div>
+    </div>
+    <div class="stars" id="stars"></div>
+    <p class="result-line" id="result-line"></p>
+    <div class="button-row">
+      <button class="btn secondary" id="retry-button">Retry</button>
+      <button class="btn" id="menu-button">Lesson menu</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

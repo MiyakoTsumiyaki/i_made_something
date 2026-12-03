@@ -1,0 +1,54 @@
+{
+  "id": "java-three-files",
+  "language": "java",
+  "title": "Three Files",
+  "difficulty": 2,
+  "command": "javac *.java && java Main",
+  "steps": [
+    { "type": "create-file", "shortcut": "Alt+N", "file": "Main.java" },
+    {
+      "type": "type",
+      "file": "Main.java",
+      "code": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(Greeter.[[hello]]());",
+        "        System.out.println(Shop.[[total]](5, 10));",
+        "    }",
+        "}"
+      ]
+    },
+    { "type": "save", "shortcut": "Ctrl+S" },
+
+    { "type": "create-file", "shortcut": "Alt+N", "file": "Greeter.java", "seconds": 20 },
+    {
+      "type": "type",
+      "file": "Greeter.java",
+      "code": [
+        "public class Greeter {",
+        "    public static String hello() {",
+        "        [[return]] \"Hello from Greeter!\";",
+        "    }",
+        "}"
+      ]
+    },
+    { "type": "save", "shortcut": "Ctrl+S" },
+
+    { "type": "create-file", "shortcut": "Alt+N", "file": "Shop.java", "seconds": 20 },
+    {
+      "type": "type",
+      "file": "Shop.java",
+      "code": [
+        "public class Shop {",
+        "    public static [[int]] total(int a, int b) {",
+        "        return a + b;",
+        "    }",
+        "}"
+      ]
+    },
+    { "type": "save", "shortcut": "Ctrl+S", "seconds": 10 },
+
+    { "type": "switch-file", "shortcut": "Ctrl+P", "file": "Main.java", "seconds": 15 }
+  ],
+  "output": ["Hello from Greeter!", "15"]
+}

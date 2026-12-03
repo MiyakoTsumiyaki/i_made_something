@@ -1,0 +1,23 @@
+[
+  {
+    "id": "java-tutorial-typing",
+    "language": "java",
+    "title": "Tutorial: Typing",
+    "difficulty": 0,
+    "file": "java/print-text"
+  },
+  {
+    "id": "java-tutorial-blanks",
+    "language": "java",
+    "title": "Tutorial: Blanks",
+    "difficulty": 0,
+    "file": "java/tutorial-blanks"
+  },
+  {
+    "id": "java-three-files",
+    "language": "java",
+    "title": "Three Files",
+    "difficulty": 2,
+    "file": "java/three-files"
+  }
+]

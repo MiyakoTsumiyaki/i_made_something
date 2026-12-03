@@ -1,0 +1,353 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  font-family: "Segoe UI", "Noto Sans", sans-serif;
+}
+
+/* ---------- screens: only the one with .active is visible ---------- */
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.centered {
+  height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* ---------- title screen ---------- */
+.game-title {
+  font-family: "Fira Code", "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 48px;
+  color: #ffffff;
+}
+
+.tagline {
+  color: #858585;
+  font-size: 18px;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  padding: 10px 32px;
+  font-family: inherit;
+  font-size: 16px;
+  color: #ffffff;
+  background: #0e639c;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #1177bb;
+}
+
+.btn.secondary {
+  background: #3a3d41;
+}
+
+.btn.secondary:hover {
+  background: #45494e;
+}
+
+/* ---------- lesson menu ---------- */
+.menu-heading {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.lesson-list {
+  width: 90%;
+  max-width: 520px;
+  max-height: 60vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lesson-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  color: #d4d4d4;
+  background: #252526;
+  border: 1px solid #3c3c3c;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.lesson-card:hover {
+  border-color: #007acc;
+}
+
+.lesson-meta {
+  font-size: 12px;
+  color: #858585;
+  text-transform: uppercase;
+}
+
+/* ---------- game screen ---------- */
+.window {
+  flex-direction: column;
+  height: 100vh;
+}
+
+.titlebar {
+  height: 30px;
+  background: #3c3c3c;
+  color: #cccccc;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tabbar {
+  height: 35px;
+  background: #252526;
+  display: flex;
+}
+
+.tab {
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  background: #2d2d2d;
+  color: #969696;
+}
+
+.tab.active {
+  background: #1e1e1e;
+  color: #ffffff;
+  border-top: 1px solid #007acc;
+}
+
+.editor-area {
+  flex: 1;
+  display: flex;
+  overflow: auto;
+  padding-top: 8px;
+  font-family: "Fira Code", "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.gutter {
+  width: 64px;
+  padding-right: 20px;
+  text-align: right;
+  color: #858585;
+  user-select: none;
+}
+
+.code {
+  flex: 1;
+  white-space: pre;
+}
+
+/* the states of each character */
+.correct { color: #d4d4d4; }
+.wrong   { color: #ffffff; background: #f14c4c; }
+.ghost   { color: #5a5a5a; }
+
+/* a blank the player hasn't revealed: invisible text with an underline */
+.hidden {
+  color: transparent;
+  border-bottom: 1px solid #5a5a5a;
+}
+
+/* a thin cursor drawn on the next character to type */
+.current {
+  box-shadow: -2px 0 0 #ffffff;
+}
+
+.statusbar {
+  height: 22px;
+  padding: 0 12px;
+  background: #007acc;
+  color: #ffffff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---------- results screen ---------- */
+.terminal {
+  width: 90%;
+  max-width: 560px;
+  border: 1px solid #3c3c3c;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.terminal-bar {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #cccccc;
+  background: #252526;
+}
+
+.terminal-body {
+  min-height: 90px;
+  padding: 12px 16px;
+  font-family: "Fira Code", "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 15px;
+  line-height: 22px;
+  white-space: pre-wrap;
+  background: #151515;
+}
+
+.terminal-line.prompt {
+  color: #4ec9b0;
+}
+
+.stars {
+  font-size: 56px;
+  letter-spacing: 8px;
+}
+
+.star {
+  color: #3c3c3c;
+}
+
+.star.earned {
+  color: #f5c542;
+}
+
+.result-line {
+  color: #858585;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+}
+
+.card-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.card-stars {
+  color: #f5c542;
+  letter-spacing: 2px;
+}
+
+/* ---------- quick-time event box ---------- */
+.window {
+  position: relative;   /* so the box can be placed on top of the editor */
+}
+
+.qte {
+  display: none;
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 460px;
+  padding: 16px 20px;
+  text-align: center;
+  background: #252526;
+  border: 1px solid #007acc;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+.qte.active {
+  display: block;
+}
+
+.qte-label {
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.qte-keys {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.qte-keys.done {
+  display: none;
+}
+
+.qte-plus {
+  color: #858585;
+}
+
+.keycap {
+  min-width: 44px;
+  padding: 8px 12px;
+  font-family: "Fira Code", "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 15px;
+  color: #d4d4d4;
+  background: #3c3c3c;
+  border-bottom: 3px solid #1e1e1e;
+  border-radius: 4px;
+}
+
+.keycap.pressed {
+  color: #ffffff;
+  background: #007acc;
+}
+
+.qte-name {
+  display: none;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  text-align: left;
+  white-space: pre;
+  font-family: "Fira Code", "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 16px;
+  background: #1e1e1e;
+  border: 1px solid #3c3c3c;
+}
+
+.qte-name.active {
+  display: block;
+}
+
+.qte-timer {
+  display: none;
+  height: 4px;
+  overflow: hidden;
+  background: #3c3c3c;
+  border-radius: 2px;
+}
+
+.qte-timer.active {
+  display: block;
+}
+
+.qte-timer-fill {
+  width: 100%;
+  height: 100%;
+  background: #f5c542;
+}

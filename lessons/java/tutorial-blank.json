@@ -1,0 +1,20 @@
+{
+  "id": "java-tutorial-blanks",
+  "language": "java",
+  "title": "Tutorial: Blanks",
+  "difficulty": 0,
+  "filename": "Main.java",
+  "command": "java Main.java",
+  "code": [
+    "// Some words are hidden. You only see a line where they go.",
+    "// Type them from memory!",
+    "// Press a wrong key and that letter appears as a hint.",
+    "// But every mistake still counts against your score.",
+    "public [[class]] Main {",
+    "    public static [[void]] main(String[] args) {",
+    "        System.out.[[println]](\"You did it!\");",
+    "    }",
+    "}"
+  ],
+  "output": ["You did it!"]
+}

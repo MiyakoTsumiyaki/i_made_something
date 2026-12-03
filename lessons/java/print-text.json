@@ -1,0 +1,20 @@
+{
+  "id": "java-tutorial-typing",
+  "language": "java",
+  "title": "Tutorial: Typing",
+  "difficulty": 0,
+  "filename": "Main.java",
+  "command": "java Main.java",
+  "code": [
+    "// Welcome! Type the gray text exactly as you see it.",
+    "// Correct letters turn white. Wrong letters turn red.",
+    "// Made a mistake? Press Backspace and try again.",
+    "// Pressing Enter skips the indentation for you.",
+    "public class Main {",
+    "    public static void main(String[] args) {",
+    "        System.out.println(\"Hello, World!\");",
+    "    }",
+    "}"
+  ],
+  "output": ["Hello, World!"]
+}
